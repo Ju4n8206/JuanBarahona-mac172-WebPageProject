@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Virtual Game Shop</title>
+
+<style>
+body{
+  background-color:#0f0f0f;
+  color:white;
+  font-family:georgia, garamond, serif;
+  margin:0;
+}
+
+#barra-up{
+  background:black;
+  padding:15px 30px;
+}
+
+#barra-up h2{
+  display:inline;
+}
+
+.bot-up-der{
+  float:right;
+}
+
+#barra-up button{
+  padding:8px 16px;
+  margin-left:10px;
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+#cartBtnTop{background:#00bfff;color:white;}
+#logoutBtn{background:#ff4444;color:white;}
+
+.ocultar{display:none;}
+section{padding:30px;}
+
+#log-pag{
+  background-image:url("https://uploads.onecompiler.io/44abwzyua/44ccrwsy9/Screenshot%202026-02-16%20210516.png");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-attachment:fixed;
+  background-size:cover;
+  min-height:100vh;
+}
+
+#titulo1{
+  text-align:center;
+  font-size:32px;
+}
+
+.registro{
+  background-color:#111;
+  padding:25px;
+  width:350px;
+  margin:auto;
+  text-align:center;
+  border:1px solid #333;
+}
+
+.registro input{
+  width:90%;
+  padding:10px;
+  margin-top:10px;
+  background:#222;
+  color:white;
+  border:1px solid #333;
+}
+
+.registro button{
+  margin-top:15px;
+  padding:10px;
+  width:95%;
+  background:#00bfff;
+  color:white;
+  border:none;
+  font-weight:bold;
+}
+
+#juegos-pag{
+  background-color:black;
+  background-image:url("https://uploads.onecompiler.io/44abwzyua/44ccrwsy9/Screenshot%202026-02-16%20210930.png");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-attachment:fixed;
+  background-size:cover;
+  min-height:100vh;
+}
+
+.juegos{
+  background:#1a1a1a;
+  border:1px solid #333;
+  padding:15px;
+  margin-top:25px;
+}
+
+.img-juego{
+  float:left;
+  width:55%;
+}
+
+.img-juego img{
+  width:100%;
+  height:260px;
+  border:1px solid #333;
+}
+
+.juegoname{
+  margin-top:10px;
+  font-size:22px;
+  font-weight:bold;
+  text-align:center;
+}
+
+.descripcion{
+  float:right;
+  width:40%;
+}
+
+.tamano-letra{
+  font-size:18px;
+  line-height:26px;
+}
+
+.anadir-carro{
+  margin-top:20px;
+  padding:10px;
+  background:#00bfff;
+  color:white;
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
+  width:100%;
+}
+
+.orden{clear:both;}
+
+#carro-pag{background:#111;min-height:100vh;}
+
+.juegoencarro{
+  background:#222;
+  padding:12px;
+  margin-top:10px;
+  border-left:4px solid #00bfff;
+}
+
+.back-btn{
+  padding:10px;
+  background:#555;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+#buyBtn{
+  float:right;
+  padding:8px 16px;
+  background:#00bfff;
+  color:white;
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+#total{
+  margin-top:20px;
+  padding:12px;
+  border:1px solid #333;
+  background:#1a1a1a;
+  font-weight:bold;
+}
+
+#storeFooter{
+  margin-top:40px;
+  padding:20px;
+  text-align:center;
+  background-color:#111;
+  border-top:1px solid #333;
+}
+</style>
+</head>
+
+<body>
+
+<header id="barra-up" class="ocultar">
+  <h2>Virtual Game Shop</h2>
+  <div class="bot-up-der">
+    <button id="cartBtnTop" onclick="abrecarro()">View Cart</button>
+    <button id="logoutBtn" onclick="logout()">Log Out</button>
+  </div>
+  <div class="orden"></div>
+</header>
+
+<section id="log-pag">
+  <h1 id="titulo1">Virtual Game Shop</h1>
+
+  <div class="registro">
+    <h2>Sign In</h2>
+
+    <form onsubmit="return confirmar();">
+
+      Email:<br>
+      <input id="email" type="text"><br><br>
+
+      Password:<br>
+      <input id="password" type="text"><br><br>
+
+      Gamertag:<br>
+      <input id="nickname" type="text"><br><br>
+
+      <button>Enter</button>
+    </form>
+  </div>
+</section>
+
+<section id="juegos-pag" class="ocultar">
+  <h2 id="bienvenida"></h2>
+
+  <div class="juegos">
+    <div class="img-juego">
+      <img src="https://uploads.onecompiler.io/44abwzyua/44dun2u2k/Screenshot%202026-02-16%20225805.png" alt="Elden Ring">
+      <div class="juegoname">Elden Ring</div>
+    </div>
+
+    <div class="descripcion">
+      <p class="tamano-letra">
+        Price: $70<br><br>
+        An open world RPG with intense combat and exploration.
+      </p>
+      <button class="anadir-carro" onclick="anadealcarro('Elden Ring',70)">Add to Cart</button>
+    </div>
+
+    <div class="orden"></div>
+  </div>
+
+  <div class="juegos">
+    <div class="img-juego">
+      <img src="https://uploads.onecompiler.io/44abwzyua/44dun2u2k/Screenshot%202026-02-16%20225658.png" alt="God of War Ragnarök">
+      <div class="juegoname">God of War Ragnarök</div>
+    </div>
+
+    <div class="descripcion">
+      <p class="tamano-letra">
+        Price: $70<br><br>
+        A cinematic story with brutal action and Norse mythology.
+      </p>
+      <button class="anadir-carro" onclick="anadealcarro('God of War Ragnarök',70)">Add to Cart</button>
+    </div>
+
+    <div class="orden"></div>
+  </div>
+
+  <div class="juegos">
+    <div class="img-juego">
+      <img src="https://uploads.onecompiler.io/44abwzyua/44dun2u2k/Screenshot%202026-02-16%20225429.png" alt="Spider-Man Remastered">
+      <div class="juegoname">Spider-Man Remastered</div>
+    </div>
+
+    <div class="descripcion">
+      <p class="tamano-letra">
+        Price: $60<br><br>
+        Swing across the city and experience a superhero story.
+      </p>
+      <button class="anadir-carro" onclick="anadealcarro('Spider-Man Remastered',60)">Add to Cart</button>
+    </div>
+
+    <div class="orden"></div>
+  </div>
+
+  <div class="juegos">
+    <div class="img-juego">
+      <img src="https://uploads.onecompiler.io/44abwzyua/44dun2u2k/Screenshot%202026-02-16%20225326.png" alt="GTA VI">
+      <div class="juegoname">GTA VI</div>
+    </div>
+
+    <div class="descripcion">
+      <p class="tamano-letra">
+        Price: $80<br><br>
+        Explore a massive city with missions and total freedom.
+      </p>
+      <button class="anadir-carro" onclick="anadealcarro('GTA VI',80)">Add to Cart</button>
+    </div>
+
+    <div class="orden"></div>
+  </div>
+
+  <div class="juegos">
+    <div class="img-juego">
+      <img src="https://uploads.onecompiler.io/44abwzyua/44dun2u2k/Screenshot%202026-02-16%20225216.png" alt="Terraria">
+      <div class="juegoname">Terraria</div>
+    </div>
+
+    <div class="descripcion">
+      <p class="tamano-letra">
+        Price: $15<br><br>
+        A 2D sandbox full of building, exploration, and bosses.
+      </p>
+      <button class="anadir-carro" onclick="anadealcarro('Terraria',15)">Add to Cart</button>
+    </div>
+
+    <div class="orden"></div>
+  </div>
+
+  <div class="juegos">
+    <div class="img-juego">
+      <img src="https://uploads.onecompiler.io/44abwzyua/44dun2u2k/Screenshot%202026-02-16%20225113.png" alt="Hollow Knight">
+      <div class="juegoname">Hollow Knight</div>
+    </div>
+
+    <div class="descripcion">
+      <p class="tamano-letra">
+        Price: $15<br><br>
+        A beautiful metroidvania with deep exploration and combat.
+      </p>
+      <button class="anadir-carro" onclick="anadealcarro('Hollow Knight',15)">Add to Cart</button>
+    </div>
+
+    <div class="orden"></div>
+  </div>
+
+  <div class="juegos">
+    <div class="img-juego">
+      <img src="https://uploads.onecompiler.io/44abwzyua/44dun2u2k/Screenshot%202026-02-16%20225028.png" alt="FIFA 23">
+      <div class="juegoname">FIFA 23</div>
+    </div>
+
+    <div class="descripcion">
+      <p class="tamano-letra">
+        Price: $60<br><br>
+        Experience soccer with teams, modes, and competitive gameplay.
+      </p>
+      <button class="anadir-carro" onclick="anadealcarro('FIFA 23',60)">Add to Cart</button>
+    </div>
+
+    <div class="orden"></div>
+  </div>
+
+  <div class="juegos">
+    <div class="img-juego">
+      <img src="https://uploads.onecompiler.io/44abwzyua/44dun2u2k/Screenshot%202026-02-16%20224916.png" alt="Minecraft">
+      <div class="juegoname">Minecraft</div>
+    </div>
+
+    <div class="descripcion">
+      <p class="tamano-letra">
+        Price: $20<br><br>
+        Build, explore, and survive in an infinite block world.
+      </p>
+      <button class="anadir-carro" onclick="anadealcarro('Minecraft',20)">Add to Cart</button>
+    </div>
+
+    <div class="orden"></div>
+  </div>
+
+  <div class="juegos">
+    <div class="img-juego">
+      <img src="https://uploads.onecompiler.io/44abwzyua/44dun2u2k/Screenshot%202026-02-16%20224819.png" alt="Call of Duty Black Ops 6">
+      <div class="juegoname">Call of Duty Black Ops 6</div>
+    </div>
+
+    <div class="descripcion">
+      <p class="tamano-letra">
+        Price: $70<br><br>
+        FPS action with multiplayer and intense fast matches.
+      </p>
+      <button class="anadir-carro" onclick="anadealcarro('Call of Duty Black Ops 6',70)">Add to Cart</button>
+    </div>
+
+    <div class="orden"></div>
+  </div>
+
+  <div id="storeFooter">
+    Thank you for trusting us as your virtual shopping platform.
+    We hope you have a great experience.
+    New games will be added soon.
+    <br><br>
+    If you have any feedback to help us improve, contact us at
+    VirtualGameShop@gmail.com or +1 123-456-XXXX
+  </div>
+
+</section>
+
+<section id="carro-pag" class="ocultar">
+  <button class="back-btn" onclick="volver()">← Back</button>
+  <h2>Your Cart</h2>
+  <div id="carrojuegos"></div>
+  <div id="total"></div>
+</section>
+
+<script>
+var cart=[];
+
+function confirmar(){
+  var n=document.getElementById("nickname").value;
+
+  if(n==""){
+    alert("Enter your name");
+    return false;
+  }
+
+  document.getElementById("log-pag").className="ocultar";
+  document.getElementById("juegos-pag").className="";
+  document.getElementById("barra-up").className="";
+  document.getElementById("bienvenida").innerHTML="Welcome "+n;
+
+  return false;
+}
+
+function anadealcarro(name,price){
+  cart.push({n:name,p:price});
+  alert("Added to cart");
+}
+
+function abrecarro(){
+  document.getElementById("juegos-pag").className="ocultar";
+  document.getElementById("carro-pag").className="";
+  carro();
+}
+
+function carro(){
+  var box=document.getElementById("carrojuegos");
+  var total=0;
+  box.innerHTML="";
+
+  if(cart.length==0){
+    box.innerHTML="<p>Your cart is empty.</p>";
+    document.getElementById("total").innerHTML="";
+    return;
+  }
+
+  for(var i=0;i<cart.length;i++){
+    box.innerHTML += "<div class='juegoencarro'>"+cart[i].n+" - $"+cart[i].p+"</div>";
+    total += cart[i].p;
+  }
+
+  document.getElementById("total").innerHTML =
+    "<button id='buyBtn' onclick='comprar()'>Buy</button>Total: $"+total;
+}
+
+function comprar(){
+  alert("Purchase completed");
+  cart=[];
+  carro();
+}
+
+function volver(){
+  document.getElementById("carro-pag").className="ocultar";
+  document.getElementById("juegos-pag").className="";
+}
+
+function logout(){
+  location.reload();
+}
+</script>
+
+</body>
+</html>
+
